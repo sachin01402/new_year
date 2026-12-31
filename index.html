@@ -1,0 +1,2732 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Letter for a Cutie pie — 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #061417;
+      --wood-line: rgba(0, 0, 0, 0.28);
+      --cream: #f4ebd9;
+      --cream-soft: rgba(244, 235, 217, 0.72);
+      --gold: #f6d58e;
+      --ink: #2b241d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #020309;
+      color: var(--cream);
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .view {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .view.hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       COUNTER SCREEN (before Jan 1, 2027 12:00 AM PHT)
+       ========================================================= */
+    .counter-scene {
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at 86% 12%, rgba(235, 190, 110, 0.14) 0%, rgba(235, 190, 110, 0.04) 22%, transparent 48%),
+        radial-gradient(circle at 30% 52%, rgba(56, 116, 122, 0.22) 0%, transparent 56%),
+        repeating-linear-gradient(90deg,
+          transparent 0px,
+          transparent 118px,
+          var(--wood-line) 118px,
+          var(--wood-line) 121px,
+          rgba(255, 255, 255, 0.015) 121px,
+          rgba(255, 255, 255, 0.015) 123px),
+        linear-gradient(155deg, #0b2126 0%, #07171b 52%, #051013 100%);
+      transition: opacity 0.9s ease;
+    }
+
+    .counter-scene.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .counter-scene::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.55) 100%);
+    }
+
+    .counter-scene::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.06;
+      background-image:
+        repeating-linear-gradient(0deg,
+          rgba(255, 255, 255, 0.18) 0px,
+          rgba(255, 255, 255, 0.18) 1px,
+          transparent 1px,
+          transparent 3px);
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 26px;
+      border-bottom: 1px solid rgba(244, 235, 217, 0.08);
+      font-size: 16px;
+      letter-spacing: 0.04em;
+      color: var(--cream-soft);
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.25), transparent);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ph-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e9c46a;
+      box-shadow: 0 0 10px rgba(233, 196, 106, 0.8);
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+
+      0%,
+      100% {
+        opacity: 0.55;
+        transform: scale(0.95);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.15);
+      }
+    }
+
+    .counter-main {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(32px, 6vw, 90px);
+      padding: 24px clamp(20px, 5vw, 72px) 44px;
+    }
+
+    .envelope-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .envelope-btn {
+      position: relative;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      outline: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotate(-5deg);
+      filter: drop-shadow(0 28px 36px rgba(0, 0, 0, 0.58));
+      width: clamp(290px, 38vw, 500px);
+      max-width: 90vw;
+    }
+
+    .envelope-btn:hover {
+      transform: rotate(-3.5deg) translateY(-5px) scale(1.015);
+    }
+
+    .envelope-btn:active {
+      transform: rotate(-4deg) translateY(0) scale(0.985);
+    }
+
+    .envelope-btn.shake {
+      animation: envShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes envShake {
+
+      0%,
+      100% {
+        transform: rotate(-5deg) translateX(0);
+      }
+
+      15% {
+        transform: rotate(-7.5deg) translateX(-10px);
+      }
+
+      30% {
+        transform: rotate(-2.5deg) translateX(10px);
+      }
+
+      45% {
+        transform: rotate(-6.8deg) translateX(-7px);
+      }
+
+      60% {
+        transform: rotate(-3.2deg) translateX(7px);
+      }
+
+      75% {
+        transform: rotate(-5.8deg) translateX(-3px);
+      }
+
+      90% {
+        transform: rotate(-4.5deg) translateX(3px);
+      }
+    }
+
+    .envelope-btn svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .early-prompt {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 213, 142, 0.32);
+      background: rgba(9, 28, 32, 0.65);
+      color: var(--gold);
+      font-family: "Caveat", cursive;
+      font-size: 22px;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+      backdrop-filter: blur(4px);
+    }
+
+    .early-prompt:hover {
+      background: rgba(246, 213, 142, 0.14);
+      border-color: rgba(246, 213, 142, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .envelope-btn.ready {
+      filter: drop-shadow(0 28px 36px rgba(0, 0, 0, 0.58)) drop-shadow(0 0 28px rgba(246, 213, 142, 0.35));
+      animation: readyFloat 2.4s ease-in-out infinite;
+    }
+
+    @keyframes readyFloat {
+
+      0%,
+      100% {
+        transform: rotate(-5deg) translateY(0) scale(1);
+      }
+
+      50% {
+        transform: rotate(-3.8deg) translateY(-6px) scale(1.02);
+      }
+    }
+
+    .early-prompt.ready {
+      border-color: rgba(246, 213, 142, 0.85);
+      background: rgba(246, 213, 142, 0.18);
+      box-shadow: 0 0 26px rgba(246, 213, 142, 0.38);
+      animation: softGlow 1.9s ease-in-out infinite;
+    }
+
+    .countdown.ready-glow {
+      color: var(--gold);
+      text-shadow: 0 0 32px rgba(246, 213, 142, 0.62), 0 0 64px rgba(246, 179, 102, 0.25);
+    }
+
+    .spark-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .spark {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+      animation: sparkOut 0.65s ease-out forwards;
+    }
+
+    @keyframes sparkOut {
+      0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0);
+        opacity: 0;
+      }
+    }
+
+    .info-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: min(320px, 86vw);
+    }
+
+    .label-small {
+      font-style: italic;
+      font-size: clamp(22px, 2.3vw, 30px);
+      color: var(--cream-soft);
+      line-height: 1;
+      margin-bottom: -4px;
+    }
+
+    .recipient-name {
+      font-family: "Caveat", cursive;
+      font-weight: 600;
+      font-size: clamp(54px, 6.2vw, 84px);
+      color: var(--cream);
+      line-height: 0.98;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+      margin-bottom: 24px;
+    }
+
+    .timer-wrap {
+      min-height: 118px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .countdown {
+      font-size: clamp(48px, 6.2vw, 82px);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      text-shadow: 0 2px 28px rgba(246, 213, 142, 0.16);
+    }
+
+    .countdown.big-number {
+      font-size: clamp(110px, 15vw, 175px);
+      color: var(--gold);
+      font-style: italic;
+      text-shadow: 0 0 38px rgba(246, 213, 142, 0.65), 0 0 80px rgba(246, 213, 142, 0.25);
+      animation: bigPop 0.92s ease-out;
+    }
+
+    @keyframes bigPop {
+      0% {
+        transform: scale(1.25);
+        opacity: 0.25;
+      }
+
+      25% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(0.96);
+        opacity: 0.92;
+      }
+    }
+
+    .opens-note {
+      margin-top: 10px;
+      font-size: clamp(18px, 1.8vw, 24px);
+      font-style: italic;
+      color: var(--cream-soft);
+      letter-spacing: 0.02em;
+    }
+
+    .tz-tag {
+      margin-top: 4px;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(244, 235, 217, 0.45);
+    }
+
+    .tease-box {
+      margin-top: 18px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tease-msg {
+      font-family: "Caveat", cursive;
+      font-size: clamp(28px, 3vw, 38px);
+      color: var(--gold);
+      text-shadow: 0 0 18px rgba(246, 213, 142, 0.35);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .tease-msg.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .attempt-badge {
+      margin-top: 6px;
+      font-size: 14px;
+      color: rgba(244, 235, 217, 0.42);
+      font-style: italic;
+      min-height: 20px;
+    }
+
+    /* =========================================================
+       FIREWORKS SCREEN (at / after Jan 1, 2027 12:00 AM PHT)
+       ========================================================= */
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Brief golden year splash when transitioning live at midnight */
+    .midnight-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+
+    .midnight-splash.show {
+      opacity: 1;
+    }
+
+    .midnight-splash span {
+      font-size: clamp(86px, 20vw, 220px);
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #fbe3ac;
+      text-shadow:
+        0 0 32px rgba(246, 213, 142, 0.85),
+        0 0 85px rgba(246, 179, 102, 0.5);
+      animation: splashZoom 3.4s ease-out forwards;
+    }
+
+    @keyframes splashZoom {
+      0% {
+        transform: scale(0.75);
+        opacity: 0;
+      }
+
+      20% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      75% {
+        transform: scale(1.06);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1.12);
+        opacity: 0;
+      }
+    }
+
+    .corner-btn {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 213, 142, 0.55);
+      background: rgba(8, 13, 28, 0.72);
+      color: var(--gold);
+      font-family: "Caveat", cursive;
+      font-size: 24px;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 24px rgba(246, 213, 142, 0.22), 0 8px 24px rgba(0, 0, 0, 0.5);
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, opacity 0.3s ease;
+      animation: softGlow 2.4s ease-in-out infinite;
+    }
+
+    .corner-btn:hover {
+      transform: translateY(-3px) scale(1.04);
+      background: rgba(20, 30, 56, 0.88);
+      box-shadow: 0 0 32px rgba(246, 213, 142, 0.42), 0 10px 28px rgba(0, 0, 0, 0.6);
+    }
+
+    .corner-btn.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px) scale(0.95);
+    }
+
+    @keyframes softGlow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 18px rgba(246, 213, 142, 0.18), 0 8px 24px rgba(0, 0, 0, 0.5);
+      }
+
+      50% {
+        box-shadow: 0 0 32px rgba(246, 213, 142, 0.42), 0 8px 24px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    .seal-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #d45147, #8e211b);
+      box-shadow: 0 0 8px rgba(212, 81, 71, 0.65);
+      border: 1px solid rgba(255, 224, 210, 0.45);
+    }
+
+    /* Overlay modal for the two-click letter reveal */
+    .letter-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(3, 6, 16, 0.58);
+      backdrop-filter: blur(5px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .letter-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .close-overlay {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      z-index: 40;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 235, 217, 0.3);
+      background: rgba(8, 13, 28, 0.72);
+      color: var(--cream);
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .close-overlay:hover {
+      background: rgba(244, 235, 217, 0.16);
+      transform: scale(1.08);
+    }
+
+    .stage-container {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 720px;
+      min-height: 360px;
+    }
+
+    .burst-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 50;
+    }
+
+    .burst-particle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      border-radius: 50%;
+      animation: burstFly var(--dur, 1s) cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+    }
+
+    @keyframes burstFly {
+      0% {
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.15) rotate(var(--rot, 180deg));
+        opacity: 0;
+      }
+    }
+
+    .reveal-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.92);
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-stage.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .env-click-wrap {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      width: clamp(290px, 56vw, 480px);
+      transform: rotate(-3deg);
+      filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.65));
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .env-click-wrap:hover {
+      transform: rotate(-1.5deg) translateY(-6px) scale(1.02);
+    }
+
+    .env-click-wrap.bursting {
+      animation: envBurstOut 0.65s ease-in forwards;
+    }
+
+    @keyframes envBurstOut {
+      0% {
+        transform: rotate(-3deg) scale(1);
+        opacity: 1;
+      }
+
+      25% {
+        transform: rotate(2deg) scale(1.09);
+        opacity: 1;
+        filter: drop-shadow(0 0 36px rgba(246, 213, 142, 0.8));
+      }
+
+      100% {
+        transform: rotate(4deg) scale(1.22);
+        opacity: 0;
+        filter: blur(6px);
+      }
+    }
+
+    .env-click-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .stage-hint {
+      font-family: "Caveat", cursive;
+      font-size: clamp(24px, 3vw, 30px);
+      color: var(--gold);
+      text-shadow: 0 0 18px rgba(246, 213, 142, 0.45);
+      letter-spacing: 0.02em;
+      animation: floatHint 2.1s ease-in-out infinite;
+    }
+
+    @keyframes floatHint {
+
+      0%,
+      100% {
+        transform: translateY(0);
+        opacity: 0.85;
+      }
+
+      50% {
+        transform: translateY(-4px);
+        opacity: 1;
+      }
+    }
+
+    .greeting-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      color: var(--gold);
+      padding: 24px;
+    }
+
+    .greeting-year {
+      font-size: clamp(32px, 5vw, 48px);
+      letter-spacing: 0.28em;
+      color: rgba(244, 235, 217, 0.85);
+      font-style: italic;
+    }
+
+    .greeting-title {
+      font-size: clamp(46px, 8.2vw, 86px);
+      font-weight: 500;
+      font-style: italic;
+      line-height: 1.05;
+      color: #fae0a4;
+      text-shadow:
+        0 0 24px rgba(246, 213, 142, 0.7),
+        0 0 60px rgba(246, 179, 102, 0.45),
+        0 6px 24px rgba(0, 0, 0, 0.65);
+      animation: titleBloom 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes titleBloom {
+      0% {
+        transform: scale(0.72);
+        opacity: 0;
+        letter-spacing: 0.14em;
+      }
+
+      60% {
+        transform: scale(1.04);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+        letter-spacing: 0.01em;
+      }
+    }
+
+    .letter-paper-wrap {
+      position: relative;
+      width: min(620px, 92vw);
+      filter: drop-shadow(0 28px 50px rgba(0, 0, 0, 0.75));
+      transform: rotate(-0.8deg);
+      animation: paperUnfold 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes paperUnfold {
+      0% {
+        transform: rotate(-3deg) scale(0.86) translateY(24px);
+        opacity: 0;
+      }
+
+      100% {
+        transform: rotate(-0.8deg) scale(1) translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .letter-paper {
+      position: relative;
+      padding: clamp(34px, 5vw, 56px) clamp(28px, 5vw, 58px) clamp(28px, 4vw, 44px);
+      background:
+        radial-gradient(ellipse at 18% 12%, rgba(255, 255, 255, 0.5), transparent 55%),
+        radial-gradient(ellipse at 86% 90%, rgba(196, 168, 128, 0.28), transparent 58%),
+        linear-gradient(165deg, #f8f1e3 0%, #efe3cc 58%, #e6d5b8 100%);
+      color: var(--ink);
+      font-family: "Caveat", cursive;
+      clip-path: polygon(0% 1.6%, 4% 0.4%, 10% 1.5%, 16% 0.2%, 23% 1.4%, 30% 0.5%, 37% 1.3%, 44% 0.3%, 52% 1.4%, 59% 0.4%, 66% 1.2%, 73% 0.3%, 81% 1.5%, 88% 0.5%, 95% 1.2%, 100% 0.3%,
+          99.1% 11%, 99.8% 23%, 98.9% 35%, 99.7% 49%, 99% 62%, 99.8% 76%, 99% 89%, 99.7% 98.8%,
+          93% 99.7%, 86% 98.6%, 79% 99.8%, 71% 98.7%, 63% 99.6%, 55% 98.5%, 47% 99.7%, 39% 98.6%, 31% 99.8%, 23% 98.7%, 15% 99.6%, 7% 98.5%, 0.6% 99.5%,
+          1.1% 86%, 0.2% 72%, 1% 58%, 0.3% 43%, 1.1% 29%, 0.2% 15%);
+    }
+
+    .letter-salutation {
+      font-size: clamp(38px, 5vw, 52px);
+      font-weight: 700;
+      color: #241d17;
+      margin-bottom: 14px;
+      line-height: 1.05;
+    }
+
+    .letter-body {
+      font-size: clamp(25px, 3.2vw, 33px);
+      line-height: 1.38;
+      color: #31271e;
+    }
+
+    .letter-body p {
+      margin-bottom: 10px;
+    }
+
+    .letter-sign {
+      margin-top: 22px;
+      text-align: right;
+      font-size: clamp(36px, 4.6vw, 48px);
+      font-weight: 700;
+      color: #241d17;
+      padding-right: 12px;
+    }
+
+    .letter-ps {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(49, 39, 30, 0.18);
+      font-size: clamp(19px, 2.2vw, 23px);
+      color: rgba(49, 39, 30, 0.68);
+      font-style: italic;
+    }
+
+    .back-btn {
+      margin-top: 18px;
+      background: rgba(8, 13, 28, 0.62);
+      border: 1px solid rgba(244, 235, 217, 0.32);
+      color: var(--cream);
+      border-radius: 999px;
+      padding: 8px 20px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(246, 213, 142, 0.16);
+      border-color: rgba(246, 213, 142, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .audio-btn {
+      position: fixed;
+      left: 24px;
+      bottom: 24px;
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 17px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 235, 217, 0.32);
+      background: rgba(8, 13, 28, 0.68);
+      color: rgba(244, 235, 217, 0.88);
+      font-family: "Caveat", cursive;
+      font-size: 21px;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+    }
+
+    .audio-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(246, 213, 142, 0.55);
+      background: rgba(20, 30, 56, 0.84);
+    }
+
+    .audio-btn.playing {
+      border-color: rgba(246, 213, 142, 0.5);
+      color: var(--gold);
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      width: 12px;
+    }
+
+    .eq-bars i {
+      display: block;
+      width: 2.5px;
+      height: 4px;
+      border-radius: 2px;
+      background: currentColor;
+      opacity: 0.55;
+      transition: height 0.2s ease, opacity 0.2s ease;
+    }
+
+    .audio-btn.playing .eq-bars i {
+      opacity: 1;
+      animation: eqDance 1.15s ease-in-out infinite;
+    }
+
+    .audio-btn.playing .eq-bars i:nth-child(2) {
+      animation-delay: 0.22s;
+    }
+
+    .audio-btn.playing .eq-bars i:nth-child(3) {
+      animation-delay: 0.44s;
+    }
+
+    @keyframes eqDance {
+
+      0%,
+      100% {
+        height: 3px;
+      }
+
+      50% {
+        height: 12px;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .counter-main {
+        flex-direction: column;
+        gap: 28px;
+        padding-top: 16px;
+      }
+
+      .topbar {
+        padding: 12px 16px;
+        font-size: 14px;
+      }
+
+      .recipient-name {
+        margin-bottom: 12px;
+      }
+
+      .timer-wrap {
+        min-height: 88px;
+      }
+
+      .corner-btn {
+        right: 16px;
+        bottom: 16px;
+        font-size: 22px;
+        padding: 9px 18px;
+      }
+
+      .audio-btn {
+        left: 16px;
+        bottom: 16px;
+        font-size: 19px;
+        padding: 8px 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <button class="audio-btn" id="audioToggleBtn" type="button" aria-label="Toggle soothing background audio">
+    <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span id="audioLabel">tap for music</span>
+  </button>
+
+  <!-- =========================================================
+       VIEW 1: LOCKED COUNTDOWN SCREEN (Philippines Time)
+       ========================================================= -->
+  <section class="view counter-scene hidden" id="counterView">
+    <header class="topbar">
+      <div id="topTitle">a letter for Ms.potato</div>
+      <div class="topbar-right">
+        <span class="ph-dot"></span>
+        <span id="phClock">Loading PHT…</span>
+      </div>
+    </header>
+
+    <main class="counter-main">
+      <div class="envelope-col">
+        <button class="envelope-btn" id="envelopeBtn" type="button" aria-label="Click on me to open early">
+          <div class="spark-layer" id="sparkLayer"></div>
+          <svg viewBox="0 0 600 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sealed cream envelope">
+            <defs>
+              <linearGradient id="cPaperBase" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f6eedc" />
+                <stop offset="55%" stop-color="#ecdfca" />
+                <stop offset="100%" stop-color="#dccbb0" />
+              </linearGradient>
+              <linearGradient id="cFlapTop" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#faf3e5" />
+                <stop offset="100%" stop-color="#e5d5ba" />
+              </linearGradient>
+              <linearGradient id="cFlapSide" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#e6d7bc" />
+                <stop offset="100%" stop-color="#f2e7d3" />
+              </linearGradient>
+              <linearGradient id="cRibbonGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#5d9497" />
+                <stop offset="50%" stop-color="#3f6e72" />
+                <stop offset="100%" stop-color="#2c5154" />
+              </linearGradient>
+              <radialGradient id="cSealGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#c94b42" />
+                <stop offset="55%" stop-color="#9c2a24" />
+                <stop offset="100%" stop-color="#691612" />
+              </radialGradient>
+              <filter id="cSoftShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.32" />
+              </filter>
+            </defs>
+            <rect x="12" y="14" width="576" height="362" rx="6" fill="url(#cPaperBase)" stroke="#cbb898"
+              stroke-width="1.5" />
+            <polygon points="12,376 300,192 588,376" fill="url(#cFlapSide)" opacity="0.65" stroke="#cbb898"
+              stroke-width="1" />
+            <polygon points="12,14 282,202 12,376" fill="#e7d7bd" opacity="0.4" />
+            <polygon points="588,14 318,202 588,376" fill="#e0ceaf" opacity="0.45" />
+            <polygon points="12,14 300,224 588,14" fill="url(#cFlapTop)" stroke="#c5b08f" stroke-width="1.2"
+              filter="url(#cSoftShadow)" />
+            <rect x="12" y="176" width="576" height="26" fill="url(#cRibbonGrad)" opacity="0.94" />
+            <rect x="12" y="176" width="576" height="2" fill="rgba(255,255,255,0.22)" />
+            <rect x="12" y="200" width="576" height="2" fill="rgba(0,0,0,0.22)" />
+            <g fill="#5b7f6c" stroke="#3c5a4a" stroke-width="1">
+              <path d="M238 192 C210 165, 192 150, 178 134 C205 142, 224 160, 244 184 Z" />
+              <path d="M232 200 C198 206, 170 218, 152 224 C178 202, 204 190, 232 192 Z" />
+              <path d="M248 205 C232 232, 222 252, 210 264 C216 236, 228 216, 242 198 Z" />
+              <path d="M204 176 C188 164, 174 156, 160 156 C178 166, 192 178, 202 184 Z" fill="#6f967f" />
+              <path d="M362 188 C392 158, 412 146, 428 136 C404 164, 384 180, 364 196 Z" />
+              <path d="M368 198 C402 204, 426 218, 444 226 C418 202, 392 190, 368 190 Z" />
+              <path d="M352 206 C366 234, 374 256, 386 270 C382 242, 372 220, 358 198 Z" />
+              <path d="M396 172 C414 156, 430 148, 444 150 C426 164, 412 174, 398 182 Z" fill="#6f967f" />
+            </g>
+            <g filter="url(#cSoftShadow)">
+              <g transform="translate(205,168)">
+                <circle cx="0" cy="-9" r="6" fill="#fcfaf4" />
+                <circle cx="8" cy="-3" r="6" fill="#f7f2e8" />
+                <circle cx="5" cy="7" r="6" fill="#fcfaf4" />
+                <circle cx="-5" cy="7" r="6" fill="#f5efe3" />
+                <circle cx="-8" cy="-3" r="6" fill="#fcfaf4" />
+                <circle cx="0" cy="0" r="4" fill="#d9a441" />
+              </g>
+              <g transform="translate(184,208) scale(0.85)">
+                <circle cx="0" cy="-9" r="6" fill="#fcfaf4" />
+                <circle cx="8" cy="-3" r="6" fill="#f7f2e8" />
+                <circle cx="5" cy="7" r="6" fill="#fcfaf4" />
+                <circle cx="-5" cy="7" r="6" fill="#f5efe3" />
+                <circle cx="-8" cy="-3" r="6" fill="#fcfaf4" />
+                <circle cx="0" cy="0" r="4" fill="#d9a441" />
+              </g>
+              <g transform="translate(232,236) scale(0.75)">
+                <circle cx="0" cy="-9" r="6" fill="#fcfaf4" />
+                <circle cx="8" cy="-3" r="6" fill="#f7f2e8" />
+                <circle cx="5" cy="7" r="6" fill="#fcfaf4" />
+                <circle cx="-5" cy="7" r="6" fill="#f5efe3" />
+                <circle cx="-8" cy="-3" r="6" fill="#fcfaf4" />
+                <circle cx="0" cy="0" r="4" fill="#d9a441" />
+              </g>
+              <g transform="translate(388,162) scale(0.9)">
+                <circle cx="0" cy="-9" r="6" fill="#fcfaf4" />
+                <circle cx="8" cy="-3" r="6" fill="#f7f2e8" />
+                <circle cx="5" cy="7" r="6" fill="#fcfaf4" />
+                <circle cx="-5" cy="7" r="6" fill="#f5efe3" />
+                <circle cx="-8" cy="-3" r="6" fill="#fcfaf4" />
+                <circle cx="0" cy="0" r="4" fill="#d9a441" />
+              </g>
+              <g transform="translate(414,200) scale(0.8)">
+                <circle cx="0" cy="-9" r="6" fill="#fcfaf4" />
+                <circle cx="8" cy="-3" r="6" fill="#f7f2e8" />
+                <circle cx="5" cy="7" r="6" fill="#fcfaf4" />
+                <circle cx="-5" cy="7" r="6" fill="#f5efe3" />
+                <circle cx="-8" cy="-3" r="6" fill="#fcfaf4" />
+                <circle cx="0" cy="0" r="4" fill="#d9a441" />
+              </g>
+              <g transform="translate(362,238) scale(0.72)">
+                <circle cx="0" cy="-9" r="6" fill="#fcfaf4" />
+                <circle cx="8" cy="-3" r="6" fill="#f7f2e8" />
+                <circle cx="5" cy="7" r="6" fill="#fcfaf4" />
+                <circle cx="-5" cy="7" r="6" fill="#f5efe3" />
+                <circle cx="-8" cy="-3" r="6" fill="#fcfaf4" />
+                <circle cx="0" cy="0" r="4" fill="#d9a441" />
+              </g>
+            </g>
+            <g filter="url(#cSoftShadow)">
+              <path
+                d="M300 132 C317 130, 332 135, 344 147 C355 159, 360 175, 358 192 C359 211, 350 227, 335 239 C320 250, 302 252, 286 247 C269 242, 254 232, 246 216 C239 200, 239 181, 247 166 C255 150, 270 136, 288 134 Z"
+                fill="url(#cSealGrad)" />
+              <circle cx="300" cy="191" r="42" fill="none" stroke="rgba(255,220,200,0.28)" stroke-width="2.5" />
+              <circle cx="300" cy="191" r="36" fill="none" stroke="rgba(65,8,6,0.45)" stroke-width="2" />
+              <g stroke="rgba(250,218,196,0.75)" stroke-width="2" stroke-linecap="round">
+                <line x1="300" y1="162" x2="300" y2="168" />
+                <line x1="300" y1="214" x2="300" y2="220" />
+                <line x1="271" y1="191" x2="277" y2="191" />
+                <line x1="323" y1="191" x2="329" y2="191" />
+              </g>
+              <g stroke="#f6dcc8" stroke-linecap="round">
+                <line id="sealHourHand" x1="300" y1="191" x2="300" y2="173" stroke-width="2.8" />
+                <line id="sealMinHand" x1="300" y1="191" x2="314" y2="179" stroke-width="2" />
+              </g>
+              <circle cx="300" cy="191" r="3.4" fill="#f6dcc8" />
+            </g>
+          </svg>
+        </button>
+
+        <button class="early-prompt" id="earlyPromptBtn" type="button">
+          click on me to open early
+        </button>
+      </div>
+
+      <section class="info-col">
+        <div class="label-small">a letter for</div>
+        <h1 class="recipient-name" id="recipientName">Ms. Potato</h1>
+
+        <div class="timer-wrap">
+          <div class="countdown" id="countdown">--:--:--</div>
+          <div class="opens-note" id="opensNote">opens at midnight</div>
+        </div>
+
+        <div class="tease-box">
+          <div class="tease-msg" id="teaseMsg"></div>
+        </div>
+        <div class="attempt-badge" id="attemptBadge"></div>
+      </section>
+    </main>
+  </section>
+
+  <!-- =========================================================
+       VIEW 2: FULL-SCREEN FIREWORKS + TWO-CLICK LETTER
+       ========================================================= -->
+  <section class="view hidden" id="fireworksView">
+    <canvas id="fireworksCanvas"></canvas>
+
+    <div class="midnight-splash" id="midnightSplash">
+      <span id="splashYear">2027</span>
+    </div>
+
+    <button class="corner-btn" id="openCornerBtn" type="button">
+      <span class="seal-dot"></span>
+      <span>click me</span>
+    </button>
+
+    <div class="letter-overlay" id="letterOverlay" aria-hidden="true">
+      <button class="close-overlay" id="closeOverlayBtn" type="button" aria-label="Close letter">&times;</button>
+
+      <div class="stage-container">
+        <div class="burst-layer" id="burstLayer"></div>
+
+        <!-- Stage 0: Sealed Envelope -->
+        <div class="reveal-stage active" id="stageEnvelope">
+          <button class="env-click-wrap" id="envelopeRevealBtn" type="button" aria-label="Click to break the seal">
+            <svg viewBox="0 0 600 390" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="fPaperBase" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f6eedc" />
+                  <stop offset="55%" stop-color="#ecdfca" />
+                  <stop offset="100%" stop-color="#dccbb0" />
+                </linearGradient>
+                <linearGradient id="fFlapTop" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#faf3e5" />
+                  <stop offset="100%" stop-color="#e5d5ba" />
+                </linearGradient>
+                <linearGradient id="fRibbonGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#5d9497" />
+                  <stop offset="50%" stop-color="#3f6e72" />
+                  <stop offset="100%" stop-color="#2c5154" />
+                </linearGradient>
+                <radialGradient id="fSealGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#c94b42" />
+                  <stop offset="55%" stop-color="#9c2a24" />
+                  <stop offset="100%" stop-color="#691612" />
+                </radialGradient>
+                <filter id="fSoftShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.32" />
+                </filter>
+              </defs>
+              <rect x="12" y="14" width="576" height="362" rx="6" fill="url(#fPaperBase)" stroke="#cbb898"
+                stroke-width="1.5" />
+              <polygon points="12,376 300,192 588,376" fill="#e6d7bc" opacity="0.65" stroke="#cbb898"
+                stroke-width="1" />
+              <polygon points="12,14 282,202 12,376" fill="#e7d7bd" opacity="0.4" />
+              <polygon points="588,14 318,202 588,376" fill="#e0ceaf" opacity="0.45" />
+              <polygon points="12,14 300,224 588,14" fill="url(#fFlapTop)" stroke="#c5b08f" stroke-width="1.2"
+                filter="url(#fSoftShadow)" />
+              <rect x="12" y="176" width="576" height="26" fill="url(#fRibbonGrad)" opacity="0.94" />
+              <g fill="#5b7f6c" stroke="#3c5a4a" stroke-width="1">
+                <path d="M238 192 C210 165, 192 150, 178 134 C205 142, 224 160, 244 184 Z" />
+                <path d="M232 200 C198 206, 170 218, 152 224 C178 202, 204 190, 232 192 Z" />
+                <path d="M248 205 C232 232, 222 252, 210 264 C216 236, 228 216, 242 198 Z" />
+                <path d="M362 188 C392 158, 412 146, 428 136 C404 164, 384 180, 364 196 Z" />
+                <path d="M368 198 C402 204, 426 218, 444 226 C418 202, 392 190, 368 190 Z" />
+                <path d="M352 206 C366 234, 374 256, 386 270 C382 242, 372 220, 358 198 Z" />
+              </g>
+              <g filter="url(#fSoftShadow)">
+                <g transform="translate(205,168)">
+                  <circle cx="0" cy="-9" r="6" fill="#fcfaf4" />
+                  <circle cx="8" cy="-3" r="6" fill="#f7f2e8" />
+                  <circle cx="5" cy="7" r="6" fill="#fcfaf4" />
+                  <circle cx="-5" cy="7" r="6" fill="#f5efe3" />
+                  <circle cx="-8" cy="-3" r="6" fill="#fcfaf4" />
+                  <circle cx="0" cy="0" r="4" fill="#d9a441" />
+                </g>
+                <g transform="translate(184,208) scale(0.85)">
+                  <circle cx="0" cy="-9" r="6" fill="#fcfaf4" />
+                  <circle cx="8" cy="-3" r="6" fill="#f7f2e8" />
+                  <circle cx="5" cy="7" r="6" fill="#fcfaf4" />
+                  <circle cx="-5" cy="7" r="6" fill="#f5efe3" />
+                  <circle cx="-8" cy="-3" r="6" fill="#fcfaf4" />
+                  <circle cx="0" cy="0" r="4" fill="#d9a441" />
+                </g>
+                <g transform="translate(388,162) scale(0.9)">
+                  <circle cx="0" cy="-9" r="6" fill="#fcfaf4" />
+                  <circle cx="8" cy="-3" r="6" fill="#f7f2e8" />
+                  <circle cx="5" cy="7" r="6" fill="#fcfaf4" />
+                  <circle cx="-5" cy="7" r="6" fill="#f5efe3" />
+                  <circle cx="-8" cy="-3" r="6" fill="#fcfaf4" />
+                  <circle cx="0" cy="0" r="4" fill="#d9a441" />
+                </g>
+                <g transform="translate(414,200) scale(0.8)">
+                  <circle cx="0" cy="-9" r="6" fill="#fcfaf4" />
+                  <circle cx="8" cy="-3" r="6" fill="#f7f2e8" />
+                  <circle cx="5" cy="7" r="6" fill="#fcfaf4" />
+                  <circle cx="-5" cy="7" r="6" fill="#f5efe3" />
+                  <circle cx="-8" cy="-3" r="6" fill="#fcfaf4" />
+                  <circle cx="0" cy="0" r="4" fill="#d9a441" />
+                </g>
+              </g>
+              <g filter="url(#fSoftShadow)">
+                <path
+                  d="M300 132 C317 130, 332 135, 344 147 C355 159, 360 175, 358 192 C359 211, 350 227, 335 239 C320 250, 302 252, 286 247 C269 242, 254 232, 246 216 C239 200, 239 181, 247 166 C255 150, 270 136, 288 134 Z"
+                  fill="url(#fSealGrad)" />
+                <circle cx="300" cy="191" r="42" fill="none" stroke="rgba(255,220,200,0.28)" stroke-width="2.5" />
+                <circle cx="300" cy="191" r="36" fill="none" stroke="rgba(65,8,6,0.45)" stroke-width="2" />
+                <g stroke="#f6dcc8" stroke-linecap="round">
+                  <line x1="300" y1="191" x2="300" y2="171" stroke-width="2.8" />
+                  <line x1="300" y1="191" x2="300" y2="165" stroke-width="2" />
+                </g>
+                <circle cx="300" cy="191" r="3.4" fill="#f6dcc8" />
+              </g>
+            </svg>
+          </button>
+          <div class="stage-hint">click to break the seal</div>
+        </div>
+
+        <!-- Stage 1: Happy New Year burst greeting -->
+        <div class="reveal-stage" id="stageGreeting">
+          <button class="greeting-btn" id="greetingRevealBtn" type="button">
+            <div class="greeting-year" id="greetingYear">2027</div>
+            <div class="greeting-title" id="greetingTitle">Happy New Year,<br />Ms.Potato</div>
+            <div class="stage-hint">click again to read your letter</div>
+          </button>
+        </div>
+
+        <!-- Stage 2: Parchment letter -->
+        <div class="reveal-stage" id="stageLetter">
+          <div class="letter-paper-wrap">
+            <article class="letter-paper">
+              <h2 class="letter-salutation" id="letterSalutation">Ms.Potato,</h2>
+              <div class="letter-body" id="letterBody"></div>
+              <div class="letter-sign" id="letterSign">Your baby boy</div>
+              <div class="letter-ps" id="letterPs"></div>
+            </article>
+          </div>
+          <button class="back-btn" id="backToShowBtn" type="button">Watch fireworks again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // =========================================================
+    // EDITABLE SETTINGS — Customize your letter right here!
+    // =========================================================
+    const CONFIG = {
+      friendName: "Ms.Potato",
+      senderName: "baby boy",
+      year: "2027",
+      // Strictly January 1, 2027 00:00:00 Philippines Time (Asia/Manila, UTC+8)
+      // = December 31, 2026 16:00:00 UTC
+      targetUtcMs: Date.UTC(2026, 11, 31, 16, 0, 0),
+      letterLines: [
+        "second new year for us celebrating together,",
+        "still feels longer than that of course",
+        "still one of the best thing for me is you and i ",
+        "Thank you for being part of my year —",
+        "here's to many more memories together ",
+        "and i hope we can ",
+        "grow together and support each other through the good and the bad.",
+        "and become more succesful in life "
+      ],
+      teaseMessages: [
+        "nice try cutie",
+        "not yet, babe!",
+        "patience, ms.cake",
+        "too slow, hahaha still locked",
+        "almost there ms.puma"
+      ],
+      retryPrompts: [
+        "this time it will work ,trust me...",
+        "try again?",
+        "one more click?",
+        "okay, try again",
+        "this time for sure..."
+      ],
+      storageKey: "new_year_2027_early_attempts"
+    };
+
+    // Apply names & message from CONFIG
+    document.title = `A Letter for ${CONFIG.friendName} — ${CONFIG.year}`;
+    document.getElementById("topTitle").textContent = `a letter for ${CONFIG.friendName}`;
+    document.getElementById("recipientName").textContent = CONFIG.friendName;
+    document.getElementById("splashYear").textContent = CONFIG.year;
+    document.getElementById("greetingYear").textContent = CONFIG.year;
+    document.getElementById("greetingTitle").innerHTML = `Happy New Year,<br />${CONFIG.friendName}`;
+    document.getElementById("letterSalutation").textContent = `${CONFIG.friendName},`;
+    document.getElementById("letterSign").textContent = CONFIG.senderName;
+    document.getElementById("letterBody").innerHTML = CONFIG.letterLines.map((line) => `<p>${line}</p>`).join("");
+
+    const counterView = document.getElementById("counterView");
+    const fireworksView = document.getElementById("fireworksView");
+    const midnightSplash = document.getElementById("midnightSplash");
+
+    // Shared attempt counter
+    let attempts = 0;
+    try {
+      attempts = parseInt(localStorage.getItem(CONFIG.storageKey) || "0", 10) || 0;
+    } catch (_) {
+      attempts = 0;
+    }
+
+    function getAttemptsPs() {
+      if (attempts === 1) return "p.s. you tried to open this 1 time before midnight";
+      if (attempts > 1) return `p.s. you tried to open this ${attempts} times before midnight`;
+      return "p.s. you actually waited until midnight!";
+    }
+
+    let unlocked = false;
+    let countdownInterval = null;
+    let fireworksStarted = false;
+
+    function unlockToFireworks(isLiveTransition) {
+      if (unlocked) return;
+      unlocked = true;
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+
+      document.title = `Happy New Year, ${CONFIG.friendName} — ${CONFIG.year}`;
+      document.getElementById("letterPs").textContent = getAttemptsPs();
+
+      if (isLiveTransition) {
+        counterView.classList.add("fade-out");
+        fireworksView.classList.remove("hidden");
+        startFireworks();
+        midnightSplash.classList.add("show");
+        setTimeout(() => {
+          counterView.classList.add("hidden");
+        }, 900);
+        setTimeout(() => {
+          midnightSplash.classList.remove("show");
+        }, 3400);
+      } else {
+        counterView.classList.add("hidden");
+        fireworksView.classList.remove("hidden");
+        startFireworks();
+      }
+    }
+
+    // =========================================================
+    // COUNTER LOGIC (runs only before Jan 1, 2027 12:00 AM PHT)
+    // =========================================================
+    const phClockEl = document.getElementById("phClock");
+    const countdownEl = document.getElementById("countdown");
+    const opensNoteEl = document.getElementById("opensNote");
+    const envelopeBtn = document.getElementById("envelopeBtn");
+    const earlyPromptBtn = document.getElementById("earlyPromptBtn");
+    const teaseMsgEl = document.getElementById("teaseMsg");
+    const attemptBadgeEl = document.getElementById("attemptBadge");
+    const sparkLayerEl = document.getElementById("sparkLayer");
+    const sealHourHand = document.getElementById("sealHourHand");
+    const sealMinHand = document.getElementById("sealMinHand");
+
+    let teaseTimer = null;
+    let lastBigNum = null;
+    let readyToOpen = false;
+
+    function updateAttemptUI() {
+      if (readyToOpen) {
+        earlyPromptBtn.textContent = "click me to open";
+        earlyPromptBtn.classList.add("ready");
+        envelopeBtn.classList.add("ready");
+        return;
+      }
+      if (attempts > 0) {
+        attemptBadgeEl.textContent = `early open attempts: ${attempts}`;
+        earlyPromptBtn.textContent = CONFIG.retryPrompts[(attempts - 1) % CONFIG.retryPrompts.length];
+      } else {
+        attemptBadgeEl.textContent = "";
+        earlyPromptBtn.textContent = "click on me to open early";
+      }
+    }
+
+    function enterMidnightReadyState() {
+      if (readyToOpen) return;
+      readyToOpen = true;
+      lastBigNum = null;
+      countdownEl.classList.remove("big-number");
+      countdownEl.classList.add("ready-glow");
+      countdownEl.textContent = "00:00:00";
+      opensNoteEl.textContent = "it's midnight!";
+      teaseMsgEl.classList.remove("show");
+      updateAttemptUI();
+    }
+
+    function burstCounterSparks() {
+      for (let i = 0; i < 14; i++) {
+        const spark = document.createElement("span");
+        spark.className = "spark";
+        const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.3;
+        const dist = 42 + Math.random() * 68;
+        spark.style.left = "50%";
+        spark.style.top = "49%";
+        spark.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        spark.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+        spark.style.background = i % 2 === 0 ? "#f6d58e" : "#e77f67";
+        sparkLayerEl.appendChild(spark);
+        setTimeout(() => spark.remove(), 680);
+      }
+    }
+
+    function handleEarlyClick() {
+      if (unlocked) return;
+      if (readyToOpen) {
+        burstCounterSparks();
+        unlockToFireworks(true);
+        return;
+      }
+      const msg = CONFIG.teaseMessages[attempts % CONFIG.teaseMessages.length];
+      attempts += 1;
+      try {
+        localStorage.setItem(CONFIG.storageKey, String(attempts));
+      } catch (_) { }
+
+      envelopeBtn.classList.remove("shake");
+      void envelopeBtn.offsetWidth;
+      envelopeBtn.classList.add("shake");
+      burstCounterSparks();
+
+      teaseMsgEl.textContent = msg;
+      teaseMsgEl.classList.add("show");
+      updateAttemptUI();
+
+      clearTimeout(teaseTimer);
+      teaseTimer = setTimeout(() => {
+        teaseMsgEl.classList.remove("show");
+      }, 2400);
+    }
+
+    envelopeBtn.addEventListener("click", handleEarlyClick);
+    earlyPromptBtn.addEventListener("click", handleEarlyClick);
+
+    const phFormatter = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Manila",
+      weekday: "short",
+      day: "2-digit",
+      month: "short",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true
+    });
+
+    const phPartsFormatter = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Manila",
+      hour: "numeric",
+      minute: "numeric",
+      second: "numeric",
+      hour12: false
+    });
+
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function updateClockHands(nowDate) {
+      const parts = phPartsFormatter.formatToParts(nowDate);
+      const getPart = (type) => parseInt((parts.find((p) => p.type === type) || {}).value || "0", 10);
+      const h = getPart("hour") % 12;
+      const m = getPart("minute");
+      const s = getPart("second");
+      sealHourHand.setAttribute("transform", `rotate(${(h + m / 60) * 30} 300 191)`);
+      sealMinHand.setAttribute("transform", `rotate(${(m + s / 60) * 6} 300 191)`);
+    }
+
+    function tickCounter() {
+      const nowMs = Date.now();
+      const nowDate = new Date(nowMs);
+      phClockEl.textContent = `${phFormatter.format(nowDate)} PHT`;
+      updateClockHands(nowDate);
+
+      const remainingMs = CONFIG.targetUtcMs - nowMs;
+
+      if (remainingMs <= 0) {
+        enterMidnightReadyState();
+        return;
+      }
+
+      const totalSeconds = Math.ceil(remainingMs / 1000);
+      if (totalSeconds <= 10 && totalSeconds >= 1) {
+        countdownEl.classList.add("big-number");
+        if (lastBigNum !== totalSeconds) {
+          lastBigNum = totalSeconds;
+          countdownEl.style.animation = "none";
+          void countdownEl.offsetWidth;
+          countdownEl.style.animation = "";
+          countdownEl.textContent = String(totalSeconds);
+        }
+        opensNoteEl.textContent = totalSeconds === 1 ? "happy new year in..." : "almost midnight...";
+      } else {
+        lastBigNum = null;
+        countdownEl.classList.remove("big-number");
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const mins = Math.floor((totalSeconds % 3600) / 60);
+        const secs = totalSeconds % 60;
+        countdownEl.textContent = days > 0
+          ? `${days}d ${pad(hours)}:${pad(mins)}:${pad(secs)}`
+          : `${pad(hours)}:${pad(mins)}:${pad(secs)}`;
+        opensNoteEl.textContent = "opens at midnight";
+      }
+    }
+
+    // =========================================================
+    // TWO-CLICK LETTER OVERLAY LOGIC
+    // =========================================================
+    const openCornerBtn = document.getElementById("openCornerBtn");
+    const letterOverlay = document.getElementById("letterOverlay");
+    const closeOverlayBtn = document.getElementById("closeOverlayBtn");
+    const stageEnvelope = document.getElementById("stageEnvelope");
+    const stageGreeting = document.getElementById("stageGreeting");
+    const stageLetter = document.getElementById("stageLetter");
+    const envelopeRevealBtn = document.getElementById("envelopeRevealBtn");
+    const greetingRevealBtn = document.getElementById("greetingRevealBtn");
+    const backToShowBtn = document.getElementById("backToShowBtn");
+    const burstLayer = document.getElementById("burstLayer");
+
+    let revealStep = 0;
+
+    function setStage(step) {
+      revealStep = step;
+      stageEnvelope.classList.toggle("active", step === 0);
+      stageGreeting.classList.toggle("active", step === 1);
+      stageLetter.classList.toggle("active", step === 2);
+      if (step === 2) {
+        document.getElementById("letterPs").textContent = getAttemptsPs();
+      }
+    }
+
+    function spawnWaxBurst() {
+      const colors = ["#d94b43", "#b82d27", "#f6d58e", "#fff0c4", "#ff99b8", "#7be7ff"];
+      for (let i = 0; i < 42; i++) {
+        const el = document.createElement("span");
+        el.className = "burst-particle";
+        const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.25;
+        const dist = 70 + Math.random() * 240;
+        const size = 4 + Math.random() * 8;
+        el.style.width = `${size}px`;
+        el.style.height = `${size}px`;
+        el.style.background = colors[i % colors.length];
+        el.style.boxShadow = `0 0 12px ${colors[i % colors.length]}`;
+        el.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        el.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+        el.style.setProperty("--dur", `${0.65 + Math.random() * 0.55}s`);
+        el.style.setProperty("--rot", `${(Math.random() - 0.5) * 360}deg`);
+        burstLayer.appendChild(el);
+        setTimeout(() => el.remove(), 1250);
+      }
+    }
+
+    openCornerBtn.addEventListener("click", () => {
+      envelopeRevealBtn.classList.remove("bursting");
+      setStage(0);
+      letterOverlay.classList.add("open");
+      letterOverlay.setAttribute("aria-hidden", "false");
+      openCornerBtn.classList.add("hidden");
+    });
+
+    function closeOverlay() {
+      letterOverlay.classList.remove("open");
+      letterOverlay.setAttribute("aria-hidden", "true");
+      openCornerBtn.classList.remove("hidden");
+    }
+
+    closeOverlayBtn.addEventListener("click", closeOverlay);
+    backToShowBtn.addEventListener("click", closeOverlay);
+
+    envelopeRevealBtn.addEventListener("click", () => {
+      if (revealStep !== 0) return;
+      envelopeRevealBtn.classList.add("bursting");
+      spawnWaxBurst();
+      launchHeroBurst(0.28, 0.28);
+      launchHeroBurst(0.72, 0.26);
+      setTimeout(() => {
+        setStage(1);
+        envelopeRevealBtn.classList.remove("bursting");
+      }, 420);
+    });
+
+    greetingRevealBtn.addEventListener("click", () => {
+      if (revealStep !== 1) return;
+      spawnWaxBurst();
+      setStage(2);
+    });
+
+    // =========================================================
+    // HIGH-QUALITY LUMINOUS FIREWORKS ENGINE
+    // =========================================================
+    const canvas = document.getElementById("fireworksCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let W = 0, H = 0;
+    let horizonY = 0;
+    let mountainBackPts = [];
+    let mountainFrontPts = [];
+    let mountainLights = [];
+    let stars = [];
+    let buildings = [];
+    let rockets = [];
+    let particles = [];
+    let smokePuffs = [];
+    let burstFlashes = [];
+    let skyGlow = { r: 0, g: 0, b: 0, a: 0 };
+    let timeSec = 0;
+    let lastTs = 0;
+    let autoLaunchTimer = 0;
+
+    // Offscreen glow sprite cache for silky 60-144fps bloom
+    const glowCache = new Map();
+    function getGlowSprite(r, g, b) {
+      const rq = r & 0xf0;
+      const gq = g & 0xf0;
+      const bq = b & 0xf0;
+      const key = (rq << 16) | (gq << 8) | bq;
+      let sprite = glowCache.get(key);
+      if (sprite) return sprite;
+      sprite = document.createElement("canvas");
+      sprite.width = 64;
+      sprite.height = 64;
+      const sctx = sprite.getContext("2d");
+      const grad = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0, "rgba(255,255,255,0.98)");
+      grad.addColorStop(0.14, `rgba(${Math.min(255, rq + 20)},${Math.min(255, gq + 20)},${Math.min(255, bq + 20)},0.88)`);
+      grad.addColorStop(0.38, `rgba(${rq},${gq},${bq},0.30)`);
+      grad.addColorStop(0.72, `rgba(${rq},${gq},${bq},0.07)`);
+      grad.addColorStop(1, `rgba(${rq},${gq},${bq},0)`);
+      sctx.fillStyle = grad;
+      sctx.fillRect(0, 0, 64, 64);
+      glowCache.set(key, sprite);
+      return sprite;
+    }
+
+    function buildScene() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      horizonY = H * 0.77;
+
+      mountainBackPts = [];
+      mountainFrontPts = [];
+      const segments = Math.max(90, Math.floor(W / 12));
+      for (let i = 0; i <= segments; i++) {
+        const t = i / segments;
+        const x = t * W;
+        const backPeak =
+          Math.sin(t * Math.PI * 2.15 + 0.55) * 0.088 +
+          Math.sin(t * Math.PI * 4.9 - 0.35) * 0.044 +
+          Math.sin(t * Math.PI * 11.4 + 0.8) * 0.011 +
+          Math.cos(t * Math.PI * 21.0) * 0.004;
+        const valley = Math.exp(-Math.pow((t - 0.5) / 0.19, 2)) * 0.072;
+        mountainBackPts.push({
+          x,
+          y: horizonY - H * (0.145 + Math.max(0, backPeak) - valley * 0.52)
+        });
+
+        const frontPeak =
+          Math.sin(t * Math.PI * 2.9 + 1.75) * 0.056 +
+          Math.sin(t * Math.PI * 7.2 + 0.25) * 0.022 +
+          Math.cos(t * Math.PI * 16.5) * 0.006;
+        mountainFrontPts.push({
+          x,
+          y: horizonY - H * (0.055 + Math.max(0, frontPeak))
+        });
+      }
+
+      stars = [];
+      const starCount = Math.floor((W * horizonY) / 9000);
+      const moonX = W * 0.13;
+      const moonY = H * 0.18;
+      for (let i = 0; i < starCount; i++) {
+        const sx = Math.random() * W;
+        const sy = Math.random() * (horizonY * 0.86);
+        if (Math.hypot(sx - moonX, sy - moonY) < Math.min(W, H) * 0.1) continue;
+        stars.push({
+          x: sx,
+          y: sy,
+          r: Math.random() > 0.84 ? 1.5 : 0.95,
+          phase: Math.random() * Math.PI * 2,
+          speed: 1.0 + Math.random() * 2.4,
+          base: 0.28 + Math.random() * 0.52
+        });
+      }
+
+      buildings = [];
+      const palette = [
+        [255, 224, 150],
+        [255, 194, 112],
+        [255, 240, 200],
+        [185, 220, 255],
+        [255, 165, 122]
+      ];
+      let bx = 0;
+      while (bx < W) {
+        const bw = 12 + Math.random() * 26;
+        const bh = 8 + Math.random() * 34;
+        const pagodaX = W * 0.13;
+        const inPagodaZone = Math.abs(bx + bw * 0.5 - pagodaX) < Math.max(58, W * 0.05);
+        if (!inPagodaZone) {
+          const wins = [];
+          const cols = Math.max(1, Math.floor((bw - 4) / 6));
+          const rows = Math.max(1, Math.floor((bh - 4) / 6));
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              if (Math.random() > 0.52) {
+                const col = palette[Math.floor(Math.random() * palette.length)];
+                wins.push({
+                  ox: 3 + c * 6,
+                  oy: 3 + r * 6,
+                  r: col[0], g: col[1], b: col[2],
+                  phase: Math.random() * Math.PI * 2,
+                  twinkle: Math.random() > 0.8
+                });
+              }
+            }
+          }
+          buildings.push({ x: bx, w: bw, h: bh, wins });
+        }
+        bx += bw + (Math.random() > 0.7 ? 4 + Math.random() * 10 : 1);
+      }
+    }
+
+    function addMountainLight(cx, r, g, b, power = 1) {
+      mountainLights.push({
+        x: cx, r, g, b,
+        alpha: Math.min(0.68, 0.44 * power),
+        radius: Math.max(220, W * 0.32)
+      });
+      if (mountainLights.length > 8) mountainLights.shift();
+    }
+
+    function spawnRocket(targetXNorm = null, targetYNorm = null, type = null) {
+      const startX = targetXNorm !== null ? targetXNorm * W : W * (0.20 + Math.random() * 0.62);
+      const targetY = targetYNorm !== null ? targetYNorm * H : H * (0.18 + Math.random() * 0.22);
+      const gravity = 215;
+      const dist = Math.max(110, horizonY - targetY);
+      const vy = -Math.sqrt(2 * gravity * dist);
+      rockets.push({
+        x: startX, y: horizonY - 4,
+        vx: (Math.random() - 0.5) * 32,
+        vy, gravity, targetY,
+        type: type || pickBurstType(),
+        trail: []
+      });
+    }
+
+    function pickBurstType() {
+      const r = Math.random();
+      if (r < 0.34) return "hanabi_bouquet";
+      if (r < 0.60) return "golden_willow";
+      if (r < 0.82) return "blue_cascade";
+      return "soft_peony";
+    }
+
+    function launchHeroBurst(xNorm, yNorm, type = null) {
+      if (!fireworksStarted) return;
+      explode(xNorm * W, yNorm * H, type || (Math.random() < 0.5 ? "hanabi_bouquet" : "golden_willow"));
+    }
+
+    function randomSpherePoint() {
+      const theta = Math.random() * Math.PI * 2;
+      const u = Math.random() * 2 - 1;
+      const s = Math.sqrt(Math.max(0, 1 - u * u));
+      return { x: s * Math.cos(theta), y: u, z: s * Math.sin(theta) };
+    }
+
+    function addParticle(p) {
+      particles.push({
+        x: p.x, y: p.y, vx: p.vx, vy: p.vy,
+        r: p.r, g: p.g, b: p.b,
+        coolR: p.coolR ?? 255,
+        coolG: p.coolG ?? 168,
+        coolB: p.coolB ?? 95,
+        life: 0, maxLife: p.maxLife,
+        drag: p.drag ?? 0.976,
+        gravity: p.gravity ?? 72,
+        size: p.size ?? 2.0,
+        glow: p.glow ?? 19,
+        depth: p.depth ?? 1,
+        twinkle: p.twinkle ?? false,
+        crackle: p.crackle ?? false,
+        crackled: false,
+        trail: [], maxTrail: p.maxTrail ?? 12
+      });
+    }
+
+    function addSmokePuff(cx, cy, r, g, b, radius) {
+      for (let i = 0; i < 4; i++) {
+        smokePuffs.push({
+          x: cx + (Math.random() - 0.5) * radius * 0.45,
+          y: cy + (Math.random() - 0.5) * radius * 0.35,
+          vx: (Math.random() - 0.5) * 8,
+          vy: -6 - Math.random() * 8,
+          radius: radius * (0.45 + Math.random() * 0.35),
+          r, g, b, life: 0, maxLife: 3.4 + Math.random() * 1.8
+        });
+      }
+      if (smokePuffs.length > 26) smokePuffs.splice(0, smokePuffs.length - 26);
+    }
+
+    function explode(cx, cy, type) {
+      const baseSpd = Math.min(W, H) * 0.34;
+      let flashCol = [255, 218, 152];
+
+      if (type === "hanabi_bouquet") {
+        const outerCount = 195;
+        for (let i = 0; i < outerCount; i++) {
+          const dir = randomSpherePoint();
+          const speed = baseSpd * 1.06 * (0.78 + Math.random() * 0.34);
+          const depth = 0.65 + (dir.z + 1) * 0.25;
+          addParticle({
+            x: cx, y: cy, vx: dir.x * speed, vy: dir.y * speed,
+            r: 255, g: 224 + Math.floor(Math.random() * 26), b: 158 + Math.floor(Math.random() * 44),
+            coolR: 235, coolG: 145, coolB: 78,
+            maxLife: 2.3 + Math.random() * 1.1,
+            drag: 0.974 + (Math.random() - 0.5) * 0.008,
+            gravity: 88 + Math.random() * 24,
+            size: 1.9 * depth, glow: 21 * depth, depth,
+            crackle: Math.random() < 0.07, maxTrail: 14
+          });
+        }
+        const flowerColors = [
+          [255, 118, 178], [112, 218, 255], [158, 245, 178],
+          [255, 224, 112], [202, 148, 255], [255, 152, 128]
+        ];
+        const clusterCount = 5 + Math.floor(Math.random() * 2);
+        for (let c = 0; c < clusterCount; c++) {
+          const offsetDir = randomSpherePoint();
+          const dist = (0.09 + Math.random() * 0.1) * Math.min(W, H);
+          const ccx = cx + offsetDir.x * dist;
+          const ccy = cy + offsetDir.y * dist;
+          const col = flowerColors[(c + Math.floor(Math.random() * 3)) % flowerColors.length];
+          for (let j = 0; j < 26; j++) {
+            const pdir = randomSpherePoint();
+            const spd = baseSpd * (0.24 + Math.random() * 0.24);
+            addParticle({
+              x: ccx, y: ccy, vx: pdir.x * spd, vy: pdir.y * spd,
+              r: col[0], g: col[1], b: col[2],
+              coolR: Math.floor(col[0] * 0.85), coolG: Math.floor(col[1] * 0.72), coolB: Math.floor(col[2] * 0.85),
+              maxLife: 1.95 + Math.random() * 0.9,
+              drag: 0.969, gravity: 48,
+              size: 2.1, glow: 24, twinkle: true, maxTrail: 7
+            });
+          }
+        }
+        flashCol = [255, 216, 158];
+        addMountainLight(cx, 255, 192, 150, 1.05);
+        addSmokePuff(cx, cy, 170, 158, 165, Math.min(W, H) * 0.16);
+      } else if (type === "golden_willow") {
+        for (let i = 0; i < 165; i++) {
+          const dir = randomSpherePoint();
+          const speed = baseSpd * (0.52 + Math.random() * 0.48);
+          const depth = 0.65 + (dir.z + 1) * 0.25;
+          addParticle({
+            x: cx, y: cy, vx: dir.x * speed, vy: dir.y * speed - 12,
+            r: 255, g: 214 + Math.floor(Math.random() * 32), b: 122 + Math.floor(Math.random() * 50),
+            coolR: 218, coolG: 128, coolB: 54,
+            maxLife: 2.9 + Math.random() * 1.35,
+            drag: 0.978 + (Math.random() - 0.5) * 0.006,
+            gravity: 108 + Math.random() * 26,
+            size: 1.95 * depth, glow: 20 * depth, depth,
+            crackle: Math.random() < 0.06, maxTrail: 18
+          });
+        }
+        flashCol = [255, 206, 125];
+        addMountainLight(cx, 255, 188, 102, 1.0);
+        addSmokePuff(cx, cy, 176, 162, 148, Math.min(W, H) * 0.15);
+      } else if (type === "blue_cascade") {
+        for (let i = 0; i < 180; i++) {
+          const dir = randomSpherePoint();
+          const speed = baseSpd * (0.64 + Math.random() * 0.44);
+          const bright = Math.random() > 0.32;
+          const depth = 0.65 + (dir.z + 1) * 0.25;
+          addParticle({
+            x: cx, y: cy, vx: dir.x * speed, vy: dir.y * speed,
+            r: bright ? 185 : 108, g: bright ? 232 : 188, b: 255,
+            coolR: 135, coolG: 175, coolB: 235,
+            maxLife: 2.4 + Math.random() * 1.0,
+            drag: 0.973, gravity: 76 + Math.random() * 20,
+            size: 1.95 * depth, glow: 22 * depth, depth,
+            twinkle: Math.random() < 0.38, crackle: Math.random() < 0.06, maxTrail: 12
+          });
+        }
+        for (let k = 0; k < 42; k++) {
+          const dir = randomSpherePoint();
+          const spd = baseSpd * (0.14 + Math.random() * 0.36);
+          addParticle({
+            x: cx, y: cy, vx: dir.x * spd, vy: dir.y * spd,
+            r: 238, g: 248, b: 255,
+            coolR: 178, coolG: 210, coolB: 245,
+            maxLife: 2.1 + Math.random() * 0.75,
+            drag: 0.968, gravity: 52,
+            size: 2.0, glow: 24, twinkle: true, maxTrail: 6
+          });
+        }
+        flashCol = [165, 220, 255];
+        addMountainLight(cx, 128, 198, 255, 1.0);
+        addSmokePuff(cx, cy, 148, 165, 190, Math.min(W, H) * 0.15);
+      } else {
+        const palettes = [
+          [[255, 138, 182], [255, 228, 152]],
+          [[135, 245, 212], [152, 206, 255]],
+          [[214, 152, 255], [255, 192, 218]]
+        ];
+        const pal = palettes[Math.floor(Math.random() * palettes.length)];
+        for (let i = 0; i < 165; i++) {
+          const dir = randomSpherePoint();
+          const isOuter = Math.random() > 0.38;
+          const spd = baseSpd * (isOuter ? 0.78 + Math.random() * 0.24 : 0.32 + Math.random() * 0.28);
+          const c = isOuter ? pal[0] : pal[1];
+          const depth = 0.65 + (dir.z + 1) * 0.25;
+          addParticle({
+            x: cx, y: cy, vx: dir.x * spd, vy: dir.y * spd,
+            r: c[0], g: c[1], b: c[2],
+            coolR: Math.floor(c[0] * 0.85), coolG: Math.floor(c[1] * 0.68), coolB: Math.floor(c[2] * 0.78),
+            maxLife: 2.25 + Math.random() * 0.85,
+            drag: 0.972, gravity: 66 + Math.random() * 18,
+            size: 2.0 * depth, glow: 22 * depth, depth,
+            twinkle: true, maxTrail: 9
+          });
+        }
+        flashCol = pal[0];
+        addMountainLight(cx, pal[0][0], pal[0][1], pal[0][2], 0.9);
+        addSmokePuff(cx, cy, 165, 155, 175, Math.min(W, H) * 0.14);
+      }
+
+      burstFlashes.push({
+        x: cx, y: cy,
+        r: flashCol[0], g: flashCol[1], b: flashCol[2],
+        life: 0, maxLife: 0.62,
+        radius: Math.min(W, H) * 0.32
+      });
+
+      skyGlow.r = Math.min(255, skyGlow.r * 0.45 + flashCol[0] * 0.55);
+      skyGlow.g = Math.min(255, skyGlow.g * 0.45 + flashCol[1] * 0.55);
+      skyGlow.b = Math.min(255, skyGlow.b * 0.45 + flashCol[2] * 0.55);
+      skyGlow.a = Math.min(0.24, skyGlow.a + 0.12);
+      playFireworkSoft();
+    }
+
+    function drawMoon() {
+      const mx = W * 0.13;
+      const my = H * 0.18;
+      const r = Math.max(24, Math.min(W, H) * 0.044);
+
+      ctx.save();
+      const halo = ctx.createRadialGradient(mx, my, r * 0.8, mx, my, r * 3.8);
+      halo.addColorStop(0, "rgba(255, 244, 214, 0.28)");
+      halo.addColorStop(0.35, "rgba(205, 222, 255, 0.10)");
+      halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(mx, my, r * 3.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      const disc = ctx.createRadialGradient(mx - r * 0.28, my - r * 0.28, r * 0.12, mx, my, r);
+      disc.addColorStop(0, "#fffdf6");
+      disc.addColorStop(0.62, "#f6ebd0");
+      disc.addColorStop(1, "#d9c89f");
+      ctx.fillStyle = disc;
+      ctx.shadowColor = "rgba(255, 242, 204, 0.72)";
+      ctx.shadowBlur = r * 0.85;
+      ctx.beginPath();
+      ctx.arc(mx, my, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      ctx.fillStyle = "rgba(170, 152, 118, 0.16)";
+      ctx.beginPath(); ctx.arc(mx + r * 0.34, my - r * 0.22, r * 0.19, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(mx - r * 0.32, my + r * 0.28, r * 0.22, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(mx + r * 0.16, my + r * 0.42, r * 0.12, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = "rgba(58, 49, 39, 0.78)";
+      ctx.font = `italic 600 ${Math.round(r * 0.76)}px "Caveat", Georgia, serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("you", mx, my + r * 0.04);
+      ctx.restore();
+    }
+
+    function drawPagoda() {
+      const baseX = W * 0.13;
+      const baseY = horizonY - 2;
+      const scale = Math.max(0.88, Math.min(1.48, Math.min(W, H) / 620));
+      const tiers = 5;
+      const baseWidth = 96 * scale;
+      const tierH = 26 * scale;
+
+      ctx.save();
+
+      ctx.fillStyle = "#0b0e1b";
+      ctx.fillRect(baseX - baseWidth * 0.56, baseY - 7 * scale, baseWidth * 1.12, 7 * scale);
+      ctx.fillStyle = "#192038";
+      ctx.fillRect(baseX - baseWidth * 0.58, baseY - 9 * scale, baseWidth * 1.16, 2.5 * scale);
+
+      let currY = baseY - 9 * scale;
+      const warmWindowGlow = getGlowSprite(255, 195, 100);
+
+      for (let t = 0; t < tiers; t++) {
+        const shrink = 1 - t * 0.135;
+        const w = baseWidth * shrink;
+        const h = tierH * (1 - t * 0.04);
+        const wallTop = currY - h;
+
+        const wallGrad = ctx.createLinearGradient(baseX - w * 0.5, 0, baseX + w * 0.5, 0);
+        wallGrad.addColorStop(0, "#101425");
+        wallGrad.addColorStop(0.5, "#192038");
+        wallGrad.addColorStop(1, "#0d101f");
+        ctx.fillStyle = wallGrad;
+        ctx.fillRect(baseX - w * 0.42, wallTop, w * 0.84, h);
+
+        ctx.fillStyle = "#262d47";
+        ctx.fillRect(baseX - w * 0.48, currY - 4 * scale, w * 0.96, 1.5 * scale);
+        const postCount = 6;
+        for (let p = 0; p <= postCount; p++) {
+          const px = baseX - w * 0.46 + (p / postCount) * w * 0.92;
+          ctx.fillRect(px - 0.6 * scale, currY - 4 * scale, 1.2 * scale, 4 * scale);
+        }
+
+        const winCount = Math.max(2, 4 - Math.floor(t * 0.55));
+        const winW = w * 0.14;
+        const winH = h * 0.48;
+        const span = w * 0.64;
+        for (let i = 0; i < winCount; i++) {
+          const wx = baseX + (winCount === 1 ? 0 : (i / (winCount - 1) - 0.5) * span);
+          const wy = wallTop + h * 0.25;
+          const flick = 0.86 + Math.sin(timeSec * 3.2 + t * 1.4 + i) * 0.08;
+
+          ctx.save();
+          ctx.globalCompositeOperation = "lighter";
+          ctx.globalAlpha = flick * 0.34;
+          ctx.drawImage(warmWindowGlow, wx - winW * 1.35, wy + winH * 0.5 - winH * 1.1, winW * 2.7, winH * 2.2);
+          ctx.restore();
+
+          const wg = ctx.createLinearGradient(wx, wy, wx, wy + winH);
+          wg.addColorStop(0, `rgba(255, 240, 190, ${flick.toFixed(2)})`);
+          wg.addColorStop(1, `rgba(248, 184, 88, ${flick.toFixed(2)})`);
+          ctx.fillStyle = wg;
+          ctx.fillRect(wx - winW * 0.5, wy, winW, winH);
+
+          ctx.strokeStyle = "rgba(34, 24, 18, 0.72)";
+          ctx.lineWidth = Math.max(0.8, 0.9 * scale);
+          ctx.strokeRect(wx - winW * 0.5, wy, winW, winH);
+          ctx.beginPath();
+          ctx.moveTo(wx, wy);
+          ctx.lineTo(wx, wy + winH);
+          ctx.moveTo(wx - winW * 0.5, wy + winH * 0.5);
+          ctx.lineTo(wx + winW * 0.5, wy + winH * 0.5);
+          ctx.stroke();
+        }
+
+        const roofW = w * 1.24;
+        const roofPeakH = 11 * scale * (1 - t * 0.04);
+        const eaveLift = 6.5 * scale;
+        ctx.fillStyle = "#121629";
+        ctx.beginPath();
+        ctx.moveTo(baseX - roofW * 0.5, wallTop - eaveLift * 0.55);
+        ctx.quadraticCurveTo(baseX - roofW * 0.25, wallTop + 3 * scale, baseX, wallTop - roofPeakH);
+        ctx.quadraticCurveTo(baseX + roofW * 0.25, wallTop + 3 * scale, baseX + roofW * 0.5, wallTop - eaveLift * 0.55);
+        ctx.quadraticCurveTo(baseX + roofW * 0.34, wallTop + 5 * scale, baseX + w * 0.46, wallTop + 2.5 * scale);
+        ctx.lineTo(baseX - w * 0.46, wallTop + 2.5 * scale);
+        ctx.quadraticCurveTo(baseX - roofW * 0.34, wallTop + 5 * scale, baseX - roofW * 0.5, wallTop - eaveLift * 0.55);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = `rgba(${Math.min(255, 110 + skyGlow.r * skyGlow.a * 1.5) | 0},${Math.min(255, 128 + skyGlow.g * skyGlow.a * 1.5) | 0},${Math.min(255, 175 + skyGlow.b * skyGlow.a * 1.5) | 0},0.55)`;
+        ctx.lineWidth = Math.max(1, 1.3 * scale);
+        ctx.beginPath();
+        ctx.moveTo(baseX - roofW * 0.5, wallTop - eaveLift * 0.55);
+        ctx.quadraticCurveTo(baseX - roofW * 0.25, wallTop + 2.4 * scale, baseX, wallTop - roofPeakH);
+        ctx.quadraticCurveTo(baseX + roofW * 0.25, wallTop + 2.4 * scale, baseX + roofW * 0.5, wallTop - eaveLift * 0.55);
+        ctx.stroke();
+
+        if (t < 4) {
+          for (const side of [-1, 1]) {
+            const lx = baseX + side * (roofW * 0.46);
+            const ly = wallTop + 2 * scale;
+            ctx.fillStyle = "rgba(255, 198, 108, 0.85)";
+            ctx.beginPath();
+            ctx.arc(lx, ly, 1.5 * scale, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        currY = wallTop - 3 * scale;
+      }
+
+      const spireH = 34 * scale;
+      const spireTop = currY - spireH;
+      const spireGrad = ctx.createLinearGradient(baseX, spireTop, baseX, currY);
+      spireGrad.addColorStop(0, "#fae1a6");
+      spireGrad.addColorStop(0.55, "#c59858");
+      spireGrad.addColorStop(1, "#4e3e2c");
+      ctx.fillStyle = spireGrad;
+      ctx.fillRect(baseX - 1.5 * scale, spireTop + 4 * scale, 3 * scale, spireH);
+      for (let r = 0; r < 6; r++) {
+        const ry = currY - (8 + r * 3.6) * scale;
+        const rw = (4.8 - r * 0.45) * scale;
+        ctx.fillRect(baseX - rw, ry, rw * 2, 1.3 * scale);
+      }
+      ctx.beginPath();
+      ctx.arc(baseX, spireTop + 3 * scale, 2.8 * scale, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      const refH = Math.min(H - horizonY, 96 * scale);
+      for (let dy = 0; dy < refH; dy += 3) {
+        const ratio = 1 - dy / refH;
+        const wave = Math.sin(dy * 0.22 + timeSec * 2.8) * (2.5 + dy * 0.045);
+        const rw = baseWidth * (0.48 + (1 - ratio) * 0.26) * (0.72 + Math.sin(dy * 0.45 + timeSec * 1.9) * 0.16);
+        ctx.fillStyle = `rgba(255, 194, 108, ${(ratio * 0.14).toFixed(3)})`;
+        ctx.fillRect(baseX + wave - rw * 0.5, horizonY + dy, rw, 1.8);
+      }
+      ctx.restore();
+
+      ctx.restore();
+    }
+
+    function drawBackground() {
+      const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
+      sky.addColorStop(0, "#020309");
+      sky.addColorStop(0.55, "#050918");
+      sky.addColorStop(1, "#0d1630");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, horizonY);
+
+      if (skyGlow.a > 0.004) {
+        const sg = ctx.createRadialGradient(W * 0.54, H * 0.34, 20, W * 0.54, H * 0.34, W * 0.72);
+        sg.addColorStop(0, `rgba(${skyGlow.r | 0},${skyGlow.g | 0},${skyGlow.b | 0},${skyGlow.a.toFixed(3)})`);
+        sg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = sg;
+        ctx.fillRect(0, 0, W, horizonY);
+      }
+
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        const a = s.base * (0.62 + 0.38 * Math.sin(timeSec * s.speed + s.phase));
+        ctx.fillStyle = `rgba(222,235,255,${a.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      drawMoon();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY);
+      for (let i = 0; i < mountainBackPts.length; i++) {
+        ctx.lineTo(mountainBackPts[i].x, mountainBackPts[i].y);
+      }
+      ctx.lineTo(W, horizonY);
+      ctx.closePath();
+      const baseMountainGrad = ctx.createLinearGradient(0, horizonY - H * 0.28, 0, horizonY);
+      baseMountainGrad.addColorStop(0, "#1c2848");
+      baseMountainGrad.addColorStop(0.55, "#111932");
+      baseMountainGrad.addColorStop(1, "#070b18");
+      ctx.fillStyle = baseMountainGrad;
+      ctx.fill();
+
+      ctx.clip();
+      ctx.globalCompositeOperation = "lighter";
+      for (let i = mountainLights.length - 1; i >= 0; i--) {
+        const ml = mountainLights[i];
+        const mg = ctx.createRadialGradient(ml.x, horizonY - H * 0.24, 10, ml.x, horizonY - H * 0.08, ml.radius);
+        mg.addColorStop(0, `rgba(${ml.r},${ml.g},${ml.b},${ml.alpha.toFixed(3)})`);
+        mg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = mg;
+        ctx.fillRect(0, horizonY - H * 0.35, W, H * 0.4);
+        ml.alpha *= 0.965;
+        if (ml.alpha < 0.01) mountainLights.splice(i, 1);
+      }
+      ctx.restore();
+
+      ctx.fillStyle = "#060813";
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY);
+      for (let i = 0; i < mountainFrontPts.length; i++) {
+        ctx.lineTo(mountainFrontPts[i].x, mountainFrontPts[i].y);
+      }
+      ctx.lineTo(W, horizonY);
+      ctx.closePath();
+      ctx.fill();
+
+      const water = ctx.createLinearGradient(0, horizonY, 0, H);
+      water.addColorStop(0, `rgba(${Math.min(255, 18 + skyGlow.r * skyGlow.a * 1.45) | 0},${Math.min(255, 28 + skyGlow.g * skyGlow.a * 1.45) | 0},${Math.min(255, 56 + skyGlow.b * skyGlow.a * 1.45) | 0},1)`);
+      water.addColorStop(0.55, "#050916");
+      water.addColorStop(1, "#020309");
+      ctx.fillStyle = water;
+      ctx.fillRect(0, horizonY, W, H - horizonY);
+
+      const moonX = W * 0.13;
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      const lakeH = H - horizonY;
+      for (let dy = 2; dy < lakeH; dy += 4) {
+        const ratio = 1 - dy / lakeH;
+        const mw = (18 + dy * 0.45) * (0.75 + Math.sin(dy * 0.25 + timeSec * 2.1) * 0.25);
+        const mx = moonX + Math.sin(dy * 0.16 + timeSec * 1.7) * 5;
+        ctx.fillStyle = `rgba(248, 234, 198, ${(ratio * 0.12).toFixed(3)})`;
+        ctx.fillRect(mx - mw * 0.5, horizonY + dy, mw, 2);
+      }
+      ctx.restore();
+
+      ctx.fillStyle = "#080b17";
+      for (let i = 0; i < buildings.length; i++) {
+        const b = buildings[i];
+        ctx.fillRect(b.x, horizonY - b.h, b.w, b.h);
+      }
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      for (let i = 0; i < buildings.length; i++) {
+        const b = buildings[i];
+        for (let j = 0; j < b.wins.length; j++) {
+          const wn = b.wins[j];
+          const wx = b.x + wn.ox;
+          const wy = horizonY - b.h + wn.oy;
+          const a = wn.twinkle ? 0.5 + 0.42 * Math.sin(timeSec * 3.4 + wn.phase) : 0.85;
+          ctx.fillStyle = `rgba(${wn.r},${wn.g},${wn.b},${a.toFixed(2)})`;
+          ctx.fillRect(wx, wy, 2.5, 2.5);
+
+          const ry = horizonY + (horizonY - wy) * 0.88;
+          if (ry < H) {
+            const wave = Math.sin(ry * 0.22 + timeSec * 2.6 + j) * 2.8;
+            ctx.fillStyle = `rgba(${wn.r},${wn.g},${wn.b},${(a * 0.26).toFixed(2)})`;
+            ctx.fillRect(wx + wave - 1.5, ry, 5.5, 1.8);
+          }
+        }
+      }
+      ctx.restore();
+
+      drawPagoda();
+    }
+
+    function updateAndDrawFireworks(dt) {
+      const windX = Math.sin(timeSec * 0.17) * 14 + 6;
+
+      for (let i = smokePuffs.length - 1; i >= 0; i--) {
+        const sm = smokePuffs[i];
+        sm.life += dt;
+        const p = sm.life / sm.maxLife;
+        if (p >= 1) {
+          smokePuffs.splice(i, 1);
+          continue;
+        }
+        sm.x += (sm.vx + windX * 0.85) * dt;
+        sm.y += sm.vy * dt;
+        sm.radius += 9 * dt;
+        const a = Math.sin(p * Math.PI) * 0.048;
+        const sg = ctx.createRadialGradient(sm.x, sm.y, 0, sm.x, sm.y, sm.radius);
+        sg.addColorStop(0, `rgba(${sm.r},${sm.g},${sm.b},${a.toFixed(4)})`);
+        sg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.arc(sm.x, sm.y, sm.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+
+      for (let i = burstFlashes.length - 1; i >= 0; i--) {
+        const bf = burstFlashes[i];
+        bf.life += dt;
+        const p = bf.life / bf.maxLife;
+        if (p >= 1) {
+          burstFlashes.splice(i, 1);
+          continue;
+        }
+        const a = Math.pow(1 - p, 2.2) * 0.44;
+        const rad = bf.radius * (0.38 + p * 0.82);
+        const fg = ctx.createRadialGradient(bf.x, bf.y, 0, bf.x, bf.y, rad);
+        fg.addColorStop(0, `rgba(255,252,240,${(a * 0.92).toFixed(3)})`);
+        fg.addColorStop(0.32, `rgba(${bf.r},${bf.g},${bf.b},${(a * 0.5).toFixed(3)})`);
+        fg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.arc(bf.x, bf.y, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const rk = rockets[i];
+        rk.trail.push({ x: rk.x, y: rk.y });
+        if (rk.trail.length > 20) rk.trail.shift();
+
+        rk.x += (rk.vx + windX * 0.35) * dt;
+        rk.y += rk.vy * dt;
+        rk.vy += rk.gravity * dt;
+
+        if (rk.trail.length > 2) {
+          ctx.lineCap = "round";
+          for (let t = 1; t < rk.trail.length; t++) {
+            const ratio = t / rk.trail.length;
+            ctx.strokeStyle = `rgba(255, 224, 154, ${(ratio * 0.62).toFixed(3)})`;
+            ctx.lineWidth = 0.8 + ratio * 1.5;
+            ctx.beginPath();
+            ctx.moveTo(rk.trail[t - 1].x, rk.trail[t - 1].y);
+            ctx.lineTo(rk.trail[t].x, rk.trail[t].y);
+            ctx.stroke();
+          }
+        }
+        const sp = getGlowSprite(255, 224, 162);
+        ctx.globalAlpha = 0.9;
+        ctx.drawImage(sp, rk.x - 14, rk.y - 14, 28, 28);
+        ctx.globalAlpha = 1;
+
+        const ry = horizonY + (horizonY - rk.y) * 0.38;
+        if (ry < H) {
+          ctx.globalAlpha = 0.28;
+          ctx.drawImage(sp, rk.x - 14, ry - 4, 28, 8);
+          ctx.globalAlpha = 1;
+        }
+
+        if (rk.vy >= 12 || rk.y <= rk.targetY) {
+          explode(rk.x, rk.y, rk.type);
+          rockets.splice(i, 1);
+        }
+      }
+
+      const dragStep = dt * 60;
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.trail.push({ x: p.x, y: p.y });
+        if (p.trail.length > p.maxTrail) p.trail.shift();
+
+        const damp = Math.pow(p.drag, dragStep);
+        p.x += (p.vx + windX * (0.2 + (p.life / p.maxLife) * 0.55)) * dt;
+        p.y += p.vy * dt;
+        p.vx *= damp;
+        p.vy *= damp;
+        p.vy += p.gravity * dt;
+        p.life += dt;
+
+        const progress = p.life / p.maxLife;
+        if (p.crackle && !p.crackled && progress > 0.72 && particles.length < 2100) {
+          p.crackled = true;
+          for (let c = 0; c < 3; c++) {
+            const cd = randomSpherePoint();
+            const spd = 22 + Math.random() * 34;
+            addParticle({
+              x: p.x, y: p.y, vx: cd.x * spd, vy: cd.y * spd,
+              r: 255, g: 242, b: 198,
+              coolR: 255, coolG: 185, coolB: 102,
+              maxLife: 0.42 + Math.random() * 0.24,
+              drag: 0.94, gravity: 48,
+              size: 1.35, glow: 13, twinkle: true, maxTrail: 4
+            });
+          }
+        }
+
+        if (progress >= 1 || p.y > horizonY + 8) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        let cr = p.r, cg = p.g, cb = p.b;
+        if (progress < 0.14) {
+          const hot = 1 - progress / 0.14;
+          cr = Math.round(p.r + (255 - p.r) * hot * 0.75);
+          cg = Math.round(p.g + (252 - p.g) * hot * 0.75);
+          cb = Math.round(p.b + (240 - p.b) * hot * 0.75);
+        } else if (progress > 0.56) {
+          const cool = (progress - 0.56) / 0.44;
+          cr = Math.round(p.r + (p.coolR - p.r) * cool);
+          cg = Math.round(p.g + (p.coolG - p.g) * cool);
+          cb = Math.round(p.b + (p.coolB - p.b) * cool);
+        }
+
+        let alpha = Math.pow(1 - progress, 1.28) * Math.min(1, p.depth + 0.15);
+        if (p.twinkle && progress > 0.22) {
+          alpha *= 0.52 + 0.48 * Math.sin(timeSec * 22 + i * 2.1);
+        }
+        if (alpha <= 0.015) continue;
+
+        const tLen = p.trail.length;
+        if (tLen > 3) {
+          ctx.lineCap = "round";
+          const segs = 3;
+          for (let s = 0; s < segs; s++) {
+            const startIdx = Math.floor((s / segs) * (tLen - 1));
+            const endIdx = Math.floor(((s + 1) / segs) * (tLen - 1));
+            if (endIdx <= startIdx) continue;
+            const segRatio = (s + 1) / segs;
+            ctx.lineWidth = p.size * (0.35 + segRatio * 0.55);
+            ctx.strokeStyle = `rgba(${cr},${cg},${cb},${(alpha * segRatio * 0.54).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(p.trail[startIdx].x, p.trail[startIdx].y);
+            for (let t = startIdx + 1; t <= endIdx; t++) {
+              ctx.lineTo(p.trail[t].x, p.trail[t].y);
+            }
+            if (s === segs - 1) ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+          }
+        }
+
+        const sprite = getGlowSprite(cr, cg, cb);
+        const haloSize = p.glow * (0.68 + (1 - progress) * 0.52);
+        ctx.globalAlpha = Math.min(1, alpha * 0.78);
+        ctx.drawImage(sprite, p.x - haloSize * 0.5, p.y - haloSize * 0.5, haloSize, haloSize);
+
+        ctx.globalAlpha = Math.min(1, alpha * 1.1);
+        ctx.fillStyle = progress < 0.16 ? "#fffef6" : `rgb(${cr},${cg},${cb})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * (0.68 + (1 - progress) * 0.35), 0, Math.PI * 2);
+        ctx.fill();
+
+        if (i % 2 === 0 || progress < 0.45) {
+          const distFromHorizon = horizonY - p.y;
+          const reflectY = horizonY + distFromHorizon * 0.30;
+          if (reflectY >= horizonY && reflectY < H) {
+            const ripple = Math.sin(reflectY * 0.18 + timeSec * 5.2 + i * 0.35) * 4.5;
+            const ra = alpha * 0.34 * (1 - ((reflectY - horizonY) / (H - horizonY)) * 0.5);
+            ctx.globalAlpha = ra;
+            const rw = haloSize * 0.92;
+            const rh = Math.max(4, haloSize * 0.22);
+            ctx.drawImage(sprite, p.x + ripple - rw * 0.5, reflectY - rh * 0.5, rw, rh);
+          }
+        }
+      }
+
+      ctx.globalAlpha = 1;
+      ctx.restore();
+    }
+
+    function animateFireworks(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      timeSec += dt;
+
+      skyGlow.a *= Math.pow(0.95, dt * 60);
+
+      drawBackground();
+      updateAndDrawFireworks(dt);
+
+      autoLaunchTimer -= dt;
+      if (autoLaunchTimer <= 0) {
+        const isPair = Math.random() < 0.34;
+        if (isPair) {
+          spawnRocket(0.28 + Math.random() * 0.14, 0.22 + Math.random() * 0.14);
+          setTimeout(() => spawnRocket(0.62 + Math.random() * 0.16, 0.20 + Math.random() * 0.14), 520 + Math.random() * 380);
+          autoLaunchTimer = 2.6 + Math.random() * 1.1;
+        } else {
+          spawnRocket(null, null);
+          autoLaunchTimer = 1.9 + Math.random() * 1.15;
+        }
+      }
+
+      requestAnimationFrame(animateFireworks);
+    }
+
+    function startFireworks() {
+      if (fireworksStarted) return;
+      fireworksStarted = true;
+      buildScene();
+      window.addEventListener("resize", buildScene);
+      setTimeout(() => launchHeroBurst(0.54, 0.30, "hanabi_bouquet"), 260);
+      setTimeout(() => spawnRocket(0.32, 0.26, "golden_willow"), 1350);
+      autoLaunchTimer = 2.6;
+      requestAnimationFrame(animateFireworks);
+    }
+
+    // =========================================================
+    // SOOTHING AMBIENT AUDIO ENGINE (Web Audio API, 100% offline)
+    // =========================================================
+    const audioToggleBtn = document.getElementById("audioToggleBtn");
+    const audioLabelEl = document.getElementById("audioLabel");
+    let audioCtx = null;
+    let masterGain = null;
+    let reverbNode = null;
+    let padFilter = null;
+    let musicRunning = false;
+    let musicMuted = false;
+    let chordIndex = 0;
+    let lastPopMs = 0;
+
+    // Warm dreamy progression: Fmaj9 -> G6 -> Em7 -> Am9
+    const CHORDS = [
+      { pad: [174.61, 220.00, 261.63, 329.63, 392.00], bell: [523.25, 659.25, 783.99, 880.00, 1046.50] },
+      { pad: [196.00, 246.94, 293.66, 329.63, 440.00], bell: [587.33, 659.25, 783.99, 987.77, 1174.66] },
+      { pad: [164.81, 196.00, 246.94, 293.66, 392.00], bell: [493.88, 587.33, 659.25, 783.99, 987.77] },
+      { pad: [110.00, 164.81, 196.00, 246.94, 261.63], bell: [523.25, 659.25, 783.99, 987.77, 1046.50] }
+    ];
+
+    function createSoftReverb(ctx) {
+      const rate = ctx.sampleRate;
+      const length = Math.floor(rate * 2.8);
+      const impulse = ctx.createBuffer(2, length, rate);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = impulse.getChannelData(ch);
+        let prev = 0;
+        for (let i = 0; i < length; i++) {
+          const decay = Math.pow(1 - i / length, 2.4);
+          const n = (Math.random() * 2 - 1) * 0.4;
+          prev = prev * 0.72 + n * 0.28;
+          data[i] = prev * decay;
+        }
+      }
+      const conv = ctx.createConvolver();
+      conv.buffer = impulse;
+      return conv;
+    }
+
+    function playBellNote(freq, startTime, vol = 0.045) {
+      if (!audioCtx || !reverbNode) return;
+      const osc = audioCtx.createOscillator();
+      const overtone = audioCtx.createOscillator();
+      const env = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, startTime);
+      overtone.type = "triangle";
+      overtone.frequency.setValueAtTime(freq * 2, startTime);
+
+      const overGain = audioCtx.createGain();
+      overGain.gain.setValueAtTime(0.14, startTime);
+
+      env.gain.setValueAtTime(0.0001, startTime);
+      env.gain.linearRampToValueAtTime(vol, startTime + 0.04);
+      env.gain.exponentialRampToValueAtTime(0.0001, startTime + 3.2);
+
+      osc.connect(env);
+      overtone.connect(overGain);
+      overGain.connect(env);
+      env.connect(reverbNode);
+
+      osc.start(startTime);
+      overtone.start(startTime);
+      osc.stop(startTime + 3.4);
+      overtone.stop(startTime + 3.4);
+    }
+
+    function playChordCycle() {
+      if (!audioCtx || !padFilter || !musicRunning) return;
+      const now = audioCtx.currentTime;
+      const dur = 7.6;
+      const chord = CHORDS[chordIndex % CHORDS.length];
+      chordIndex += 1;
+
+      chord.pad.forEach((freq, idx) => {
+        for (const detune of [-4, 4]) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = idx === 0 ? "sine" : "triangle";
+          osc.frequency.setValueAtTime(freq, now);
+          osc.detune.setValueAtTime(detune, now);
+
+          const peak = idx === 0 ? 0.055 : 0.018;
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(peak, now + 2.4);
+          gain.gain.setValueAtTime(peak * 0.92, now + dur - 2.6);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.8);
+
+          osc.connect(gain);
+          gain.connect(padFilter);
+          osc.start(now);
+          osc.stop(now + dur + 1.0);
+        }
+      });
+
+      const noteCount = 4;
+      for (let i = 0; i < noteCount; i++) {
+        const noteFreq = chord.bell[(i + chordIndex) % chord.bell.length];
+        const delay = 0.7 + i * 1.45 + Math.random() * 0.35;
+        playBellNote(noteFreq, now + delay, 0.036 + Math.random() * 0.014);
+      }
+
+      setTimeout(playChordCycle, dur * 1000 - 1100);
+    }
+
+    function playFireworkSoft() {
+      if (!audioCtx || !musicRunning || musicMuted || !fireworksStarted) return;
+      const nowMs = performance.now();
+      if (nowMs - lastPopMs < 950) return;
+      lastPopMs = nowMs;
+
+      const now = audioCtx.currentTime;
+      const thump = audioCtx.createOscillator();
+      const thumpGain = audioCtx.createGain();
+      thump.type = "sine";
+      thump.frequency.setValueAtTime(88, now);
+      thump.frequency.exponentialRampToValueAtTime(34, now + 0.42);
+      thumpGain.gain.setValueAtTime(0.0001, now);
+      thumpGain.gain.linearRampToValueAtTime(0.045, now + 0.025);
+      thumpGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+      thump.connect(thumpGain);
+      thumpGain.connect(masterGain);
+      thump.start(now);
+      thump.stop(now + 0.6);
+
+      const bufSize = Math.floor(audioCtx.sampleRate * 0.45);
+      const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufSize, 2.2);
+      }
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buf;
+      const hp = audioCtx.createBiquadFilter();
+      hp.type = "bandpass";
+      hp.frequency.setValueAtTime(1600 + Math.random() * 900, now);
+      hp.Q.setValueAtTime(1.1, now);
+      const ng = audioCtx.createGain();
+      ng.gain.setValueAtTime(0.022, now);
+      ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+      noise.connect(hp);
+      hp.connect(ng);
+      ng.connect(reverbNode);
+      noise.start(now);
+    }
+
+    function updateAudioButton() {
+      const active = musicRunning && !musicMuted;
+      audioToggleBtn.classList.toggle("playing", active);
+      audioLabelEl.textContent = !musicRunning
+        ? "tap for music"
+        : musicMuted
+          ? "sound off"
+          : "sound on";
+    }
+
+    function initAndStartAudio() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) {
+        audioToggleBtn.style.display = "none";
+        return;
+      }
+      if (!audioCtx) {
+        audioCtx = new AudioCtx();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+
+        reverbNode = createSoftReverb(audioCtx);
+        const wetGain = audioCtx.createGain();
+        wetGain.gain.setValueAtTime(0.75, audioCtx.currentTime);
+        reverbNode.connect(wetGain);
+        wetGain.connect(masterGain);
+
+        padFilter = audioCtx.createBiquadFilter();
+        padFilter.type = "lowpass";
+        padFilter.frequency.setValueAtTime(680, audioCtx.currentTime);
+        padFilter.Q.setValueAtTime(0.7, audioCtx.currentTime);
+        padFilter.connect(masterGain);
+        padFilter.connect(reverbNode);
+      }
+
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => { });
+      }
+
+      if (!musicRunning) {
+        musicRunning = true;
+        musicMuted = false;
+        masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+        masterGain.gain.setValueAtTime(masterGain.gain.value, audioCtx.currentTime);
+        masterGain.gain.linearRampToValueAtTime(0.52, audioCtx.currentTime + 1.8);
+        playChordCycle();
+      }
+      updateAudioButton();
+    }
+
+    audioToggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!musicRunning) {
+        initAndStartAudio();
+        return;
+      }
+      musicMuted = !musicMuted;
+      const now = audioCtx.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+      masterGain.gain.linearRampToValueAtTime(musicMuted ? 0.0001 : 0.52, now + 0.5);
+      updateAudioButton();
+    });
+
+    const autoUnlockAudio = (e) => {
+      if (e.target && e.target.closest && e.target.closest("#audioToggleBtn")) return;
+      if (!musicRunning) initAndStartAudio();
+      document.removeEventListener("pointerdown", autoUnlockAudio);
+    };
+    document.addEventListener("pointerdown", autoUnlockAudio, { passive: true });
+    updateAudioButton();
+
+    // =========================================================
+    // BOOT — Always show counter first; unlock on click at/after midnight PHT
+    // =========================================================
+    counterView.classList.remove("hidden");
+    updateAttemptUI();
+    tickCounter();
+    countdownInterval = setInterval(tickCounter, 250);
+  </script>
+</body>
+
+</html>
